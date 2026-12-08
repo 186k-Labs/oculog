@@ -1,7 +1,7 @@
 {
   "name": "oculog",
   "version": "0.1.0",
-  "description": "A provenance record for work made with AI: who made what, in code and brand assets, with the evidence.",
+  "description": "IP evidence for work made with AI: what the record shows about who made your code and brand assets.",
   "license": "Apache-2.0",
   "private": true,
   "author": "186k Labs",

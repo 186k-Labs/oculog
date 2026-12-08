@@ -1,4 +1,4 @@
-# Tutorial: your first provenance record
+# Tutorial: your first record of IP evidence
 
 In about twenty minutes you will build a record for a small practice project, read it, try to cheat it, and then set
 one up for your own repository.

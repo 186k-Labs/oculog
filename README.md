@@ -1,8 +1,11 @@
 # Oculog
 
-**A provenance record for work made with AI.**
+**IP evidence for work made with AI.**
 
-Oculog reads a git repository and the session logs of the AI assistant that
+Someday a lawyer, client, buyer or registry may ask what in your work was made by AI, what a person made, and how you
+know. Oculog is for keeping that answer from today.
+
+It reads a git repository and the session logs of the AI assistant that
 worked on it, and says, for every line and every asset, what the record shows about who wrote it and how strong that
 record is. It also keeps a register of your brand assets: how each mark was made, what you searched, and dated
 specimens of its use.
@@ -12,6 +15,15 @@ legal conclusion and certifies nothing.
 
 Status: 0.1.0, used internally at 186k Labs. Reads Claude Code logs; other assistants are
 not supported yet.
+
+## What makes it different
+
+- **It starts from logs you already have.** Session logs still on your disk count, including work done before you
+  found Oculog. (Before the first seal it can't tell a real log from an edited one, and the report says so.)
+- **Removing evidence doesn't help you.** A sealed log that goes missing or changes turns the affected lines
+  `UNKNOWN`, never "no AI record".
+- **It never calls anything human-made.** Only a named person can say that, as a dated declaration.
+- **One record for code, assets and brands,** with dates an outside authority can witness.
 
 ## What it will and won't say
 
@@ -61,6 +73,21 @@ witnessed, and can say little about what came before.
   `UNKNOWN`; an entry dated before a seal that lacked it is set aside.
 - Anchors: RFC 3161 timestamps of the journal's hash, so dates don't rest on one computer's clock.
 - Reports carry a result digest. Someone else with the same snapshot and the same release gets the same digest.
+
+## Related tools
+
+These do neighbouring jobs, several of them better than Oculog does. Descriptions are from each project's own page,
+read on 8 December 2026; check there for what is true now.
+
+| Project | What it does | Choose it when |
+| :-- | :-- | :-- |
+| [git-ai](https://github.com/git-ai-project/git-ai) (Apache-2.0) | Line-by-line AI attribution in git notes, across many coding agents | You want to track AI code day to day, with more than one assistant |
+| [agentdiff](https://github.com/codeprakhar25/agentdiff) (MIT or Apache-2.0) | Line-by-line attribution across agents, with signed entries | You want signed attribution that travels with the repository |
+| [Entire CLI](https://github.com/entireio/cli) (MIT) | Captures agent sessions and links them to commits | You want to know how and why code was written |
+| [OpenTimestamps](https://opentimestamps.org/) | Timestamps anchored in the Bitcoin blockchain | You only need to show that a file existed by a date |
+
+Oculog's job is narrower: evidence for an intellectual-property question, weighed conservatively. It does not read
+these tools' records yet. If you want it to, open an issue.
 
 ## Develop
 
