@@ -1,0 +1,4 @@
+node_modules
+.oculog
+.DS_Store
+*.log

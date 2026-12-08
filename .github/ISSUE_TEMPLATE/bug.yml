@@ -1,0 +1,12 @@
+name: Bug
+description: Something doesn't work, or a report is wrong.
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: "What you ran, what you expected, what you got. Leave out real log text, keys and private paths." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Version, description: "oculog --version" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Node, description: "node --version" }

@@ -1,0 +1,14 @@
+{
+  "name": "oculog",
+  "version": "0.1.0",
+  "description": "A provenance record for work made with AI: who made what, in code and brand assets, with the evidence.",
+  "license": "Apache-2.0",
+  "private": true,
+  "author": "186k Labs",
+  "keywords": ["provenance", "ai", "copyright", "trademark", "git", "audit"],
+  "type": "module",
+  "engines": { "node": ">=23.6" },
+  "bin": { "oculog": "src/cli.ts" },
+  "scripts": { "test": "node --test test/*.test.ts", "check": "tsc --noEmit" },
+  "devDependencies": { "@types/node": "20.19.43", "typescript": "5.9.3" }
+}

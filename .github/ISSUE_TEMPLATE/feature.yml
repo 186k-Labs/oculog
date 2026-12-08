@@ -1,0 +1,9 @@
+name: Idea
+description: Something it should do, or another assistant's logs it should read.
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: What and why, description: "Who needs it, and what question from counsel or a filing it answers." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: How it could be cheated, description: "Every feature that touches evidence needs an attack test. If you can see one, say so." }
