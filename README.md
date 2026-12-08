@@ -26,7 +26,17 @@ this record and what is still possible. [docs/taxonomy.md](docs/taxonomy.md) def
 
 ## Use
 
+**New here? Follow the [tutorial](docs/tutorial.md).** It builds a record for a practice project, then yours.
+
 Needs Node 23.6 or later, git, tar and openssl. No dependencies to install.
+
+```sh
+git clone https://github.com/186k-Labs/oculog.git && cd oculog
+alias oculog="node '$PWD/src/cli.ts'"
+```
+
+Claude Code deletes session logs after 30 days by default. Raise `cleanupPeriodDays` before you rely on a record:
+those logs are the evidence.
 
 ```sh
 oculog init --repo ~/code/my-project          # the store goes to ~/.oculog/my-project
@@ -55,7 +65,7 @@ witnessed, and can say little about what came before.
 ## Develop
 
 ```sh
-node --test test/*.test.ts     # 54 tests; test/attacks.test.ts is the red team
+node --test test/*.test.ts     # the tests; test/attacks.test.ts is the red team
 ```
 
 ## Licence
