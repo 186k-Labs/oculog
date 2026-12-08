@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { anchor, trust } from '../src/anchor.ts'
 import { addDeclaration, loadDeclarations } from '../src/declare.ts'
@@ -129,4 +129,29 @@ test('the command line: init refuses a store inside the repository, then scan, s
   assert.match(run('marks', 'add', '--store', store, '--name', 'Acme', '--made', 'human', '--by', 'Ada').stdout, /Added “Acme”/)
   assert.match(run('config', '--store', store, '--scope', 'my-repo-slug').stdout, /the change is in the journal/)
   assert.match(run('nope', '--store', store).stderr, /Unknown command/)
+})
+
+test('init puts the store where OCULOG_STORE says, like every other command', () => {
+  const { root, repo, logs } = fixture({ init: false }), named = path.join(root, 'named-store')
+  const before = { HOME: process.env.HOME, OCULOG_STORE: process.env.OCULOG_STORE }
+  // A throwaway home, so that a regression can't write into the real ~/.oculog.
+  process.env.HOME = root; process.env.OCULOG_STORE = named
+  try {
+    const made = run('init', '--repo', repo, '--logs', logs)
+    assert.equal(made.status, 0, made.stderr)
+    assert.ok(made.stdout.includes(`Store ready at ${named}`), made.stdout)
+    assert.equal(run('scan').status, 0)
+    assert.equal(existsSync(path.join(root, '.oculog')), false)
+  } finally {
+    for (const [k, v] of Object.entries(before)) if (v === undefined) delete process.env[k]; else process.env[k] = v
+  }
+})
+
+test('the tutorial’s practice project gives the result the tutorial shows', () => {
+  const { root } = fixture({ init: false }), demo = path.join(root, 'demo'), store = path.join(demo, 'store')
+  const made = spawnSync(process.execPath, [path.join(import.meta.dirname, '..', 'examples', 'make-demo.mjs'), demo], { encoding: 'utf8' })
+  assert.equal(made.status, 0, made.stderr)
+  assert.equal(run('init', '--repo', path.join(demo, 'repo'), '--logs', path.join(demo, 'logs'), '--store', store).status, 0)
+  const scan = run('scan', '--store', store).stdout
+  assert.match(scan, /NO-AI-RECORD\s+2 /); assert.match(scan, /AI-DIRECTED\s+3 /); assert.match(scan, /UNKNOWN\s+1 /)
 })

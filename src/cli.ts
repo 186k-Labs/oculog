@@ -57,7 +57,8 @@ async function main(argv: string[]) {
     const repo = path.resolve(str(f.repo) || '.')
     const top = git(repo, ['rev-parse', '--show-toplevel'], { allowFail: true }).trim()
     if (!top) throw new Error(`${repo} isn’t a git repository.`)
-    const store = str(f.store) ? path.resolve(str(f.store)) : defaultStore(top)
+    const named = str(f.store) || process.env.OCULOG_STORE
+    const store = named ? path.resolve(named) : defaultStore(top)
     if ((real(store) + path.sep).startsWith(real(top) + path.sep)) throw new Error('Keep the store outside the repository: it holds private session logs that must never be committed.')
     if (readJournal(store).length) throw new Error(`There is already a store at ${store}. Change its settings with: oculog config`)
     const c = saveConfig(store, { ...DEFAULTS, repo: top, ...(str(f.logs) ? { logs: path.resolve(str(f.logs)) } : {}), ...(str(f.ref) ? { ref: str(f.ref) } : {}) }, 'store created')
