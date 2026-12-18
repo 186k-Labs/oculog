@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Oculog's mark, the one-eyed monster. © 2026 186k Labs; the mark is 186k Labs' IP. Generated from app/technology/oculog-mark.ts. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 385" width="300" height="385">
+  <path fill="#6a3fd0" transform="translate(52 0)" d="M0 70 C4 38 16 14 28 0 C40 22 52 44 56 70 Z"/>
+  <path fill="#6a3fd0" transform="translate(192 0)" d="M0 70 C4 44 16 22 28 0 C40 14 52 38 56 70 Z"/>
+  <path fill="#8a5cf0" transform="translate(0 45)" d="M150 8 C70 8 18 80 18 180 C18 250 28 300 40 322 C60 338 90 326 100 310 C112 330 135 332 150 316 C165 332 188 330 200 310 C210 326 240 338 260 322 C272 300 282 250 282 180 C282 80 230 8 150 8 Z"/>
+  <path fill="#ffffff" stroke="#040c14" stroke-width="6" transform="translate(40 125)" d="M0 70 C50 -10 170 -10 220 70 C170 150 50 150 0 70 Z"/>
+  <circle cx="150" cy="195" r="45" fill="#3db5c8"/>
+  <circle cx="150" cy="195" r="30" fill="#ffffff"/>
+  <rect x="137" y="182" width="26" height="26" fill="#040c14"/>
+  <path fill="none" stroke="#040c14" stroke-width="6" stroke-linecap="round" transform="translate(110 295)" d="M0 6 C20 30 60 30 80 6"/>
+</svg>
