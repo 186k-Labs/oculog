@@ -1,6 +1,44 @@
-# Oculog
+<p align="center">
+  <img src="docs/assets/banner.png" alt="Oculog's mark, a violet one-eyed monster, beside the wordmark OCULOG and four sample report lines: AI-DIRECTED grade A, NO-AI-RECORD grade B, UNKNOWN, and a file declared by a person, grade C" width="100%">
+</p>
 
-**IP evidence for work made with AI.**
+<h1 align="center">Oculog</h1>
+
+<p align="center"><strong>IP evidence for work made with AI.</strong></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/status-0.1.0-8a5cf0?style=for-the-badge" alt="Status 0.1.0">
+  <img src="https://img.shields.io/badge/node-23.6%2B-3db5c8?style=for-the-badge" alt="Node 23.6 or later">
+  <img src="https://img.shields.io/badge/dependencies-none-3db5c8?style=for-the-badge" alt="No dependencies">
+  <img src="https://img.shields.io/badge/licence-Apache--2.0-blue?style=for-the-badge" alt="Apache-2.0 licence">
+</p>
+
+<p align="center">
+  <a href="#why">Why</a> ·
+  <a href="#use">Use</a> ·
+  <a href="docs/tutorial.md">Tutorial</a> ·
+  <a href="docs/taxonomy.md">Classes and grades</a> ·
+  <a href="docs/threat-model.md">Threat model</a> ·
+  <a href="#related-tools">Related tools</a> ·
+  <a href="SECURITY.md">Security</a>
+</p>
+
+**How it works, in 3 steps:**
+
+1. **Scan.** Point it at a git repository. It reads the history and the AI session logs already on your disk.
+2. **Seal and anchor.** It hashes those logs into a chained journal, and a timestamp authority witnesses the date.
+3. **Read the inventory.** Every line and asset gets a class (`AI-DIRECTED`, `NO-AI-RECORD`, `UNKNOWN`…) and a grade
+   for how strong the record is. Only a named person can declare what they made.
+
+<p align="center">
+  <img src="docs/assets/how-it-works.png" alt="How the record is built: 01 Scan, 02 Seal, 03 Anchor, 04 Declare, 05 Report" width="100%">
+</p>
+
+---
+
+## Why
+
+<img align="right" width="150" src="docs/assets/oculog-mark.png" alt="Oculog's mark, a violet one-eyed monster">
 
 Someday a lawyer, client, buyer or registry may ask what in your work was made by AI, what a person made, and how you
 know. Oculog is for keeping that answer from today.
